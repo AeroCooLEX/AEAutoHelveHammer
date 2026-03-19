@@ -1,0 +1,81 @@
+[
+  // Патч для всех предметов в папке toolhead
+  {
+    "file": "game:itemtypes/toolhead/axehead.json",
+    "op": "add",
+    "side": "server",
+    "path": "/attributes/availabilityofforging",
+    "value": true
+  },
+  {
+    "file": "game:itemtypes/tool/chisel.json",
+    "op": "add",
+    "side": "server",
+    "path": "/attributes/availabilityofforging",
+    "value": true
+  },
+  {
+    "file": "game:itemtypes/toolhead/hammerhead.json",
+    "op": "add",
+    "side": "server",
+    "path": "/attributes/availabilityofforging",
+    "value": true
+  },
+  {
+    "file": "game:itemtypes/toolhead/hoehead.json",
+    "op": "add",
+    "side": "server",
+    "path": "/attributes/availabilityofforging",
+    "value": true
+  },
+  {
+    "file": "game:itemtypes/toolhead/knifeblade.json",
+    "op": "add",
+    "side": "server",
+    "path": "/attributes/availabilityofforging",
+    "value": true
+  },
+  {
+    "file": "game:itemtypes/toolhead/pickaxehead.json",
+    "op": "add",
+    "side": "server",
+    "path": "/attributes/availabilityofforging",
+    "value": true
+  },
+  {
+    "file": "game:itemtypes/toolhead/prospectingpickhead.json",
+    "op": "add",
+    "side": "server",
+    "path": "/attributes/availabilityofforging",
+    "value": true
+  },
+  {
+    "file": "game:itemtypes/toolhead/sawblade.json",
+    "op": "add",
+    "side": "server",
+    "path": "/attributes/availabilityofforging",
+    "value": true
+  },
+  {
+    "file": "game:itemtypes/toolhead/scythehead.json",
+    "op": "add",
+    "side": "server",
+    "path": "/attributes/availabilityofforging",
+    "value": true
+  },
+  {
+    "file": "game:itemtypes/toolhead/shovelhead.json",
+    "op": "add",
+    "side": "server",
+    "path": "/attributes/availabilityofforging",
+    "value": true
+  },
+  // Патч для всех частей наковальни
+  {
+    "file": "game:blocktypes/metal/anvilpart.json",
+    "op": "add",
+    "side": "server",
+    "path": "/attributes/availabilityofforging",
+    "value": true
+  }
+]

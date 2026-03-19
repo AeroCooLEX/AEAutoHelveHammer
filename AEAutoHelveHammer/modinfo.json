@@ -1,0 +1,14 @@
+{
+  "type": "code",
+  "modid": "aeautohelvehammer",
+  "name": "AE Auto Helve Hammer",
+  "authors": [
+    "AeroCooLEX"
+  ],
+  "description": "Adds automatic smithing using the vanilla Helve Hammer.",
+  "version": "1.0.0",
+  "dependencies": {
+    "game": "1.22.0-rc.2"
+  }
+}
+

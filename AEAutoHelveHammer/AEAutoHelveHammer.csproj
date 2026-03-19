@@ -1,0 +1,87 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="VintagestoryAPI">
+      <HintPath>lib/VintagestoryAPI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VintagestoryLib">
+      <HintPath>lib/VintagestoryLib.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VintagestoryServer">
+      <HintPath>lib/VintagestoryServer.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VSSurvivalMod">
+      <HintPath>lib/VSSurvivalMod.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>lib/0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>lib/Newtonsoft.Json.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="Automation/AutoHelveHammer.cs" />
+    <Compile Include="Automation/AutoSmithingSystem.cs" />
+    <Compile Include="Automation/ModLogger.cs" />
+    <Compile Include="ModSystem/AEAutoHelveHammerSystem.cs" />
+    <Compile Include="ModConfig.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="modinfo.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <!-- Добавляем патч-файлы как Content -->
+  <ItemGroup>
+    <Content Include="assets/aeautohelvehammer/patches/AllHammerHelve.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!-- Создание .zip файла мода после сборки (для всех ОС) -->
+  <Target Name="PackageMod" AfterTargets="PostBuildEvent">
+    <PropertyGroup>
+      <ModZipFile>$(OutputPath)$(MSBuildProjectName)_$(Configuration).zip</ModZipFile>
+      <ModZipStaging>$(OutputPath)mod_staging/</ModZipStaging>
+    </PropertyGroup>
+    
+    <!-- Создаем временную папку -->
+    <MakeDir Directories="$(ModZipStaging)" />
+    <MakeDir Directories="$(ModZipStaging)assets/aeautohelvehammer/patches/" />
+    
+    <!-- Копируем файлы с проверкой существования -->
+    <Copy SourceFiles="$(OutputPath)AEAutoHelveHammer.dll" DestinationFolder="$(ModZipStaging)" Condition="Exists('$(OutputPath)AEAutoHelveHammer.dll')" />
+    <Copy SourceFiles="$(OutputPath)AEAutoHelveHammer.pdb" DestinationFolder="$(ModZipStaging)" Condition="Exists('$(OutputPath)AEAutoHelveHammer.pdb')" />
+    <Copy SourceFiles="$(OutputPath)modinfo.json" DestinationFolder="$(ModZipStaging)" Condition="Exists('$(OutputPath)modinfo.json')" />
+    <Copy SourceFiles="$(OutputPath)assets/aeautohelvehammer/patches/AllHammerHelve.json" 
+          DestinationFolder="$(ModZipStaging)assets/aeautohelvehammer/patches/" 
+          Condition="Exists('$(OutputPath)assets/aeautohelvehammer/patches/AllHammerHelve.json')" />
+    
+    <!-- Создаем zip архив (кросс-платформенно) -->
+    <ZipDirectory SourceDirectory="$(ModZipStaging)" DestinationFile="$(ModZipFile)" Overwrite="true" />
+    
+    <!-- Удаляем временную папку -->
+    <RemoveDir Directories="$(ModZipStaging)" />
+    
+    <Message Text="Mod package created: $(ModZipFile)" Importance="high" />
+  </Target>
+
+</Project>
